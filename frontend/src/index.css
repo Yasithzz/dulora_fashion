@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource/marcellus/latin.css';
+@import '@fontsource-variable/figtree/wght.css';
+
+/* Dulora colours, taken from the logo. Change them here and the whole site follows. */
+@theme {
+  --color-ink: #0b0908;
+  --color-coal: #16120e;
+  --color-line: #3b2f20;
+  --color-gold: #d9a441;
+  --color-gold-light: #f4cf78;
+  --color-gold-deep: #7d4c0c;
+  --color-blush: #f9ede5;
+  --color-cream: #f6ebdd;
+  --color-muted: #b8a893;
+  --color-danger: #ff9d8f;
+
+  --font-display: 'Marcellus', 'Palatino Linotype', serif;
+  --font-sans: 'Figtree Variable', 'Nirmala UI', 'Noto Sans Sinhala', system-ui, sans-serif;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-ink text-cream font-sans antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 px-6 py-2.5 font-semibold text-ink transition disabled:opacity-50;
+    background: linear-gradient(100deg, #c68a2b, #f4cf78 50%, #c68a2b);
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.1); }
+  .btn-line { @apply inline-flex min-h-11 items-center justify-center gap-2 border border-gold/60 px-6 py-2.5 font-semibold text-gold-light transition hover:border-gold-light hover:bg-gold/10 disabled:opacity-50; }
+  .link { @apply text-gold-light underline decoration-gold/50 underline-offset-4 hover:decoration-gold-light; }
+  .input { @apply min-h-11 w-full border border-line bg-coal px-3.5 py-2.5 text-base text-cream placeholder:text-muted/70 hover:border-gold/60; }
+  .nav-link { @apply py-2.5 transition hover:text-gold-light; background: linear-gradient(var(--color-gold), var(--color-gold)) left calc(100% - 6px) / 0 1px no-repeat; transition: background-size .25s, color .25s; }
+  .nav-link:hover, .nav-link[aria-current] { background-size: 100% 1px; }
+  .panel { @apply border border-line bg-coal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
