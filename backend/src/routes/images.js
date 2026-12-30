@@ -31,8 +31,8 @@ router.get('/:id', async (req, res) => {
   if (!image) throw new HttpError(404, 'Photo not found.');
   res.set({
     'Content-Type': image.contentType,
-    // A photo never changes under the same id, so browsers may keep it.
-    'Cache-Control': 'public, max-age=31536000, immutable',
+    // A photo never changes under the same id, so browsers and Vercel's network may keep it.
+    'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
     // The shop is on another address than the API.
     'Cross-Origin-Resource-Policy': 'cross-origin',
   });
